@@ -33,7 +33,7 @@ function NodeMutation() {
     (mutationExample: string) => {
       setMutationExample(mutationExample);
     },
-    [language],
+    [],
   );
 
   const parseNql = useCallback(async () => {
@@ -45,12 +45,13 @@ function NodeMutation() {
       method: "POST",
       headers: { "Content-Type": "application/json" },
       body: JSON.stringify({
+        language,
         code: sourceCode,
         nql,
         extension,
       }),
     };
-    const url = requestUrl(language, "parse-nql");
+    const url = requestUrl(language, "parse-nql", { extension, source: sourceCode, nql });
     const response = await fetch(url, requestOptions);
     const data = await response.json();
     if (data.error) {
@@ -60,7 +61,7 @@ function NodeMutation() {
       setAlert("");
       setRanges(data.ranges);
     }
-  }, [sourceCode, nql, extension]);
+  }, [language, sourceCode, nql, extension, setAlert]);
 
   const mutateCode = useCallback(async () => {
     if (
@@ -75,13 +76,16 @@ function NodeMutation() {
       method: "POST",
       headers: { "Content-Type": "application/json" },
       body: JSON.stringify({
+        language,
         source_code: sourceCode,
         nql,
         extension,
         mutation_code: mutationCode,
       }),
     };
-    const url = requestUrl(language, "mutate-code");
+    const url = requestUrl(language, "mutate-code", {
+      extension, source: sourceCode, nql, mutation: mutationCode,
+    });
     const response = await fetch(url, requestOptions);
     const data = await response.json();
     if (data.error) {
@@ -91,7 +95,7 @@ function NodeMutation() {
       setAlert("");
       setOutputCode(data.new_source);
     }
-  }, [sourceCode, nql, extension, mutationCode]);
+  }, [language, sourceCode, nql, extension, mutationCode, setAlert, setOutputCode]);
 
   useEffect(() => {
     parseNql();
@@ -100,7 +104,7 @@ function NodeMutation() {
 
   useEffect(() => {
     setMutationCode(MUTATION_EXAMPLES[language][mutationExample]);
-  }, [mutationExample]);
+  }, [language, mutationExample]);
 
   return (
     <>

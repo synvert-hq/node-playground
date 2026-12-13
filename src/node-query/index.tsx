@@ -31,9 +31,9 @@ function NodeQuery() {
     const requestOptions = {
       method: "POST",
       headers: { "Content-Type": "application/json" },
-      body: JSON.stringify({ code: sourceCode }),
+      body: JSON.stringify({ language, code: sourceCode, extension }),
     };
-    const url = requestUrl(language, "generate-ast");
+    const url = requestUrl(language, "generate-ast", { extension, source: sourceCode });
     const response = await fetch(url, requestOptions);
     const data = await response.json();
     if (data.error) {
@@ -43,7 +43,7 @@ function NodeQuery() {
       setAlert("");
       setAstNode(data.node);
     }
-  }, [extension, sourceCode]);
+  }, [language, extension, sourceCode, setAlert, setAstNode]);
 
   const parseNql = useCallback(async () => {
     if (sourceCode.length === 0 || nql.length === 0) {
@@ -54,12 +54,13 @@ function NodeQuery() {
       method: "POST",
       headers: { "Content-Type": "application/json" },
       body: JSON.stringify({
+        language,
         code: sourceCode,
         nql,
         extension,
       }),
     };
-    const url = requestUrl(language, "parse-nql");
+    const url = requestUrl(language, "parse-nql", { extension, source: sourceCode, nql });
     const response = await fetch(url, requestOptions);
     const data = await response.json();
     if (data.error) {
@@ -69,7 +70,7 @@ function NodeQuery() {
       setAlert("");
       setRanges(data.ranges);
     }
-  }, [extension, sourceCode, nql]);
+  }, [language, extension, sourceCode, nql, setAlert]);
 
   useEffect(() => {
     generateAst();
