@@ -350,7 +350,7 @@ export const MUTATION_EXAMPLES: MutationApis = {
     append: 'append(node, "Foobar")',
     delete: 'delete(node, "name")',
     insert: 'insert(node, "Foobar", { at: "end" })',
-    prepend: 'prepend(ndoe, "Foobar")',
+    prepend: 'prepend(node, "Foobar")',
     remove: "remove(node)",
     replace: 'replace(node, "name", { with: "Foobar" })',
     replaceWith: 'replaceWith(node, "Foobar")',
