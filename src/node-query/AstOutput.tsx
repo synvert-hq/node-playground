@@ -55,8 +55,8 @@ const AstOutput: React.FC<AstOutputProps> = ({ node }) => {
     const url = requestUrl(language, "syntax-kinds");
     const response = await fetch(url, requestOptions);
     const data = await response.json();
-    setSyntaxKinds(data.syntax_kinds);
-  }, [language, node]);
+    setSyntaxKinds(data.syntax_kinds ?? {});
+  }, [language]);
   useEffect(() => {
     fetchSyntaxKinds();
   }, [fetchSyntaxKinds]);
@@ -66,7 +66,7 @@ const AstOutput: React.FC<AstOutputProps> = ({ node }) => {
     key: string,
   ): [key: string, value: any] => {
     const value = (node as any)[key];
-    if (typeof value === "object") {
+    if (value && typeof value === "object") {
       return [key, getNodeObject(value)];
     } else {
       return [key, value];

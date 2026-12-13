@@ -45,7 +45,7 @@ export const NodeMutationInput: React.FC<NodeMutationInputProps> = ({
   useEffect(() => {
     const timeoutId = setTimeout(() => setCode(value), 1000);
     return () => clearTimeout(timeoutId);
-  }, [value]);
+  }, [value, setCode]);
 
   return (
     <>
